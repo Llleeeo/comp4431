@@ -1,0 +1,46 @@
+<div id="diagonal-ridge">
+  <label class="form-check form-switch">
+    <input class="form-check-input" type="checkbox">
+    <span class="form-check-label">允许斜走</span>
+  </label>
+  <table class="tabular-nums" aria-label="从上方看斜山脊，每格数字代表高度">
+    <tbody>
+      <tr><td>2</td><td class="neighbor">9</td><td class="uphill">12</td></tr>
+      <tr><td class="neighbor">7</td><td class="start" aria-label="起点，高度 10">10</td><td class="neighbor">9</td></tr>
+      <tr><td class="diagonal">8</td><td class="neighbor">7</td><td class="diagonal">2</td></tr>
+    </tbody>
+  </table>
+  <p aria-live="polite">只走上下左右 → 停在 10</p>
+</div>
+<style>
+  #diagonal-ridge { --font-size-base: 1rem; --border: #adb5bd; --muted: #e9ecef; --foreground: #212529; --muted-foreground: #60666c; --accent: #e3dafe; --accent-foreground: #27143f; --primary: #3157b4; --primary-foreground: #fff; font: 1rem system-ui, sans-serif; }
+  #diagonal-ridge { display: grid; justify-items: start; gap: calc(var(--font-size-base) * 0.5); }
+  #diagonal-ridge table { border-collapse: collapse; }
+  #diagonal-ridge td {
+    border: 1px solid var(--border);
+    inline-size: 3.5em;
+    block-size: 2.25em;
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+  #diagonal-ridge .neighbor,
+  #diagonal-ridge[data-diagonal] :is(.diagonal, .uphill, tr:first-child td:first-child) {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  #diagonal-ridge .start { background: var(--accent); color: var(--accent-foreground); font-weight: 500; }
+  #diagonal-ridge[data-diagonal] .uphill { background: var(--primary); color: var(--primary-foreground); font-weight: 500; }
+</style>
+<script>
+  {
+    const root = document.getElementById('diagonal-ridge');
+    const toggle = root.querySelector('input');
+    const status = root.querySelector('[aria-live]');
+    function showAllowedMoves() {
+      root.toggleAttribute('data-diagonal', toggle.checked);
+      status.textContent = toggle.checked ? '允许斜走 → 10 ↗ 12' : '只走上下左右 → 停在 10';
+    }
+    toggle.addEventListener('change', showAllowedMoves);
+    showAllowedMoves();
+  }
+</script>
